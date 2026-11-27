@@ -24,7 +24,6 @@ export interface InterruptionResponse {
 @Injectable()
 export class PenelcoService {
 	private static BASE_URL = "https://penelco.com";
-	private readonly interruptions: InterruptionResponse[] = [];
 
 	constructor(private readonly httpService: HttpService) {}
 
@@ -48,20 +47,7 @@ export class PenelcoService {
 				type: d.type,
 				images: d.images,
 			}));
-		this.interruptions.push(...data);
 
 		return data;
-	}
-
-	getById(id: string): InterruptionResponse | undefined {
-		return this.interruptions.find((interruption) => interruption.id === id);
-	}
-
-	getInterruptionImages(id: string, index = 0): string | undefined {
-		const interruption = this.interruptions.find((item) => item.id === id);
-		const image = interruption?.images[index];
-		if (!image) return undefined;
-
-		return image;
 	}
 }
